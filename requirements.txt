@@ -5,6 +5,7 @@ pymupdf
 langchain-text-splitters
 chromadb
 onnxruntime
+tokenizers==0.21.1
 python-dotenv
 google-genai
 pydantic
