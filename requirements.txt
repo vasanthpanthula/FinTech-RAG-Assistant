@@ -1,12 +1,10 @@
 
-
-
 fastapi
 uvicorn
 pymupdf
 langchain-text-splitters
-sentence-transformers
 chromadb
+onnxruntime
 python-dotenv
 google-genai
 pydantic

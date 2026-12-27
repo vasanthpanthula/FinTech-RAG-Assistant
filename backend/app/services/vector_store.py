@@ -1,23 +1,22 @@
 
 from pathlib import Path
-
 import chromadb
-from sentence_transformers import SentenceTransformer
+
+from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 
 from backend.app.services.ingestion import extract_text_from_pdfs
 from backend.app.services.chunking import create_chunks
 
-
 BASE_DIR = Path(__file__).resolve().parents[3]
 DB_PATH = BASE_DIR / "vector_db"
 
-MODEL_NAME = "all-MiniLM-L6-v2"
-
+COLLECTION_NAME = "fintech_knowledge"
 
 def create_vector_database():
 
-    print("Loading embedding model...")
-    model = SentenceTransformer(MODEL_NAME)
+    print("Loading lightweight ONNX embedding model...")
+
+    embedding_function = DefaultEmbeddingFunction()
 
     print("Reading PDF documents...")
     documents = extract_text_from_pdfs()
@@ -32,26 +31,22 @@ def create_vector_database():
 
     client = chromadb.PersistentClient(path=str(DB_PATH))
 
+    # Create or reuse the collection
     collection = client.get_or_create_collection(
-        name="fintech_knowledge",
+        name=COLLECTION_NAME,
+        embedding_function=embedding_function,
         metadata={"hnsw:space": "cosine"}
     )
 
     print("Generating embeddings and storing chunks...")
 
-    batch_size = 100
+    batch_size = 50
 
     for start in range(0, len(chunks), batch_size):
 
         batch = chunks[start:start + batch_size]
 
         texts = [chunk["text"] for chunk in batch]
-
-        embeddings = model.encode(
-            texts,
-            convert_to_numpy=True,
-            normalize_embeddings=True
-        ).tolist()
 
         ids = [
             f"chunk-{i}"
@@ -66,18 +61,19 @@ def create_vector_database():
             for chunk in batch
         ]
 
+        # ChromaDB generates embeddings automatically
         collection.upsert(
             ids=ids,
             documents=texts,
-            embeddings=embeddings,
             metadatas=metadatas
         )
 
-        print(f"Stored {start + len(batch)} / {len(chunks)} chunks")
+        print(
+            f"Stored {start + len(batch)} / {len(chunks)} chunks"
+        )
 
     print("\nVector database created successfully!")
     print("Total stored chunks:", collection.count())
-
 
 if __name__ == "__main__":
     create_vector_database()

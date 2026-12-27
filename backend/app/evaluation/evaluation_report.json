@@ -1,6 +1,6 @@
 {
     "project": "FinTech RAG Assistant",
-    "evaluation_date": "2026-12-27T18:00:21.131229",
+    "evaluation_date": "2026-12-27T20:51:34.372896",
     "total_tests": 4,
     "passed": 4,
     "failed": 0,
@@ -9,7 +9,7 @@
         {
             "test_case": 1,
             "question": "What are the benefits of fixed deposits?",
-            "answer": "Based on the provided documents, the benefits and conditions related to Fixed Deposits are as follows:\n\n* **Senior Citizen Rate Advantage:** Senior citizen depositors aged 60 years and above are entitled to an additional interest rate of **0.50% p.a.** across all deposit tenures.\n* **Premature Withdrawal Permitted:** Customers may break or liquidate their Fixed Deposit at any time through the FinBase App.\n\n**Premature Withdrawal Penalties and Conditions:**\n* **Premature Penalty:** A penalty of **1.00%** is deducted from the contracted interest rate applicable for the period the FD actually remained open.\n* **7-Day Minimum Holding Rule:** If a Fixed Deposit is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations.",
+            "answer": "Based on the provided documents, the benefits and conditions related to Fixed Deposits include:\n\n* **Senior Citizen Rate Advantage:** Senior citizen depositors aged 60 years and above are entitled to an additional interest rate of **0.50% p.a.** across all deposit tenures.\n* **Premature Withdrawal Permitted:** Customers may break or liquidate their Fixed Deposit at any time through the FinBase App.\n\n**Premature Withdrawal Conditions and Penalties:**\n* **Premature Penalty:** A penalty of **1.00%** is deducted from the contracted interest rate applicable for the period the FD actually remained open.\n* **7-Day Minimum Holding Rule:** If a Fixed Deposit is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations.",
             "matched_keywords": [
                 "senior citizen",
                 "0.50%",
@@ -23,7 +23,7 @@
         {
             "test_case": 2,
             "question": "What is the minimum amount required to open a fixed deposit?",
-            "answer": "The minimum amount required to open a digital Fixed Deposit is ₹1,000 (per booking).",
+            "answer": "The minimum investment amount required for a Fixed Deposit (1-2 Yr) is ₹1,000. \n\nRegarding Fixed Deposit benefits and conditions available in the context:\n* **Liquidity:** Instant Break\n* **Risk Category:** Nil (DICGC Insured)\n* **Custody Partner:** Partner Bank\n\n*Note: Information regarding senior citizen interest advantages is unavailable in the provided documents.*",
             "matched_keywords": [
                 "1,000"
             ],
@@ -35,7 +35,7 @@
         {
             "test_case": 3,
             "question": "My UPI transaction failed but money was deducted. When will I receive a refund?",
-            "answer": "If your UPI transaction failed but money was deducted, the failed UPI debit is automatically credited back within T+2 business days under RBI and NPCI guidelines, with a dispute turnaround time of 48 business hours.",
+            "answer": "If your UPI transaction failed but the money was deducted, it will be automatically credited back within T+2 business days under RBI and NPCI guidelines, with a dispute turnaround time of 48 business hours.",
             "matched_keywords": [
                 "T+2",
                 "business days"
@@ -48,7 +48,7 @@
         {
             "test_case": 4,
             "question": "What documents are accepted for KYC verification?",
-            "answer": "In accordance with RBI Master Directions on KYC, FinBase accepts the following 5 Officially Valid Documents (OVD) for identity and address verification:\n\n1. **Aadhaar Card** (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar).\n2. **PAN Card** (Mandatory for credit cards, personal loans, and deposits exceeding ₹50,000).\n3. **Indian Passport** (Must be valid and unexpired).\n4. **Driving License** (Smart card or verifiable DigiLocker document).\n5. **Voter ID Card** (Issued by the Election Commission of India).",
+            "answer": "In accordance with RBI Master Directions on KYC, FinBase accepts the following 5 Officially Valid Documents (OVD) for identity and address verification:\n\n1. **Aadhaar Card** (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar)\n2. **PAN Card** (Mandatory for credit cards, personal loans, and deposits exceeding ₹50,000)\n3. **Indian Passport** (Must be valid and unexpired)\n4. **Driving License** (Smart card or verifiable DigiLocker document)\n5. **Voter ID Card** (Issued by the Election Commission of India)",
             "matched_keywords": [
                 "Aadhaar",
                 "PAN",
