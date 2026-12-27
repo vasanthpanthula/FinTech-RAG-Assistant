@@ -1,0 +1,65 @@
+{
+    "project": "FinTech RAG Assistant",
+    "evaluation_date": "2026-12-27T17:25:35.091325",
+    "total_tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "accuracy_percentage": 100.0,
+    "test_results": [
+        {
+            "test_case": 1,
+            "question": "What are the benefits of fixed deposits?",
+            "answer": "Based on the FinBase knowledge base, the benefits and terms associated with Fixed Deposits include:\n\n* **Senior Citizen Rate Advantage:** Senior citizen depositors aged 60 years and above receive an additional interest rate of **0.50% p.a.** across all deposit tenures.\n* **Premature Withdrawal Permitted:** Customers can break or liquidate their Fixed Deposit at any time through the FinBase App. \n* **Premature Penalty:** If withdrawn early, a penalty of **1.00%** is deducted from the contracted interest rate applicable for the period the FD actually remained open.\n* **7-Day Minimum Holding Rule:** If an FD is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations.",
+            "matched_keywords": [
+                "senior citizen",
+                "0.50%",
+                "liquidate"
+            ],
+            "keyword_score": 100.0,
+            "expected_source": "sample_1.pdf",
+            "source_found": true,
+            "status": "PASSED"
+        },
+        {
+            "test_case": 2,
+            "question": "What is the minimum amount required to open a fixed deposit?",
+            "answer": "Based on the provided documents, the minimum deposit amount to open a fixed deposit is I1,000.",
+            "matched_keywords": [
+                "1,000"
+            ],
+            "keyword_score": 100.0,
+            "expected_source": "sample_1.pdf",
+            "source_found": true,
+            "status": "PASSED"
+        },
+        {
+            "test_case": 3,
+            "question": "My UPI transaction failed but money was deducted. When will I receive a refund?",
+            "answer": "Under Section 2, failed UPI debits are automatically credited back within T+2 business days under RBI and NPCI guidelines.",
+            "matched_keywords": [
+                "T+2",
+                "business days"
+            ],
+            "keyword_score": 100.0,
+            "expected_source": "sample_2.pdf",
+            "source_found": true,
+            "status": "PASSED"
+        },
+        {
+            "test_case": 4,
+            "question": "What documents are accepted for KYC verification?",
+            "answer": "In accordance with RBI Master Directions on KYC, FinBase accepts the following 5 Officially Valid Documents (OVD) for identity and address verification:\n\n* Aadhaar Card (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar)\n* PAN Card (Mandatory for credit cards, personal loans, and deposits exceeding I50,000)\n* Indian Passport (Must be valid and unexpired)\n* Driving License (Smart card or verifiable DigiLocker document)\n* Voter ID Card (Issued by the Election Commission of India)",
+            "matched_keywords": [
+                "Aadhaar",
+                "PAN",
+                "Passport",
+                "Driving License",
+                "Voter ID"
+            ],
+            "keyword_score": 100.0,
+            "expected_source": "sample_6.pdf",
+            "source_found": true,
+            "status": "PASSED"
+        }
+    ]
+}
