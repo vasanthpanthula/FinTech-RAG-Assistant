@@ -1,3 +1,6 @@
+
+from pathlib import Path
+
 import chromadb
 from sentence_transformers import SentenceTransformer
 
@@ -5,13 +8,15 @@ from backend.app.services.ingestion import extract_text_from_pdfs
 from backend.app.services.chunking import create_chunks
 
 
+BASE_DIR = Path(__file__).resolve().parents[3]
+DB_PATH = BASE_DIR / "vector_db"
+
 MODEL_NAME = "all-MiniLM-L6-v2"
-DB_PATH = "./vector_db"
 
 
 def create_vector_database():
-    print("Loading embedding model...")
 
+    print("Loading embedding model...")
     model = SentenceTransformer(MODEL_NAME)
 
     print("Reading PDF documents...")
@@ -20,11 +25,12 @@ def create_vector_database():
     print("Creating chunks...")
     chunks = create_chunks(documents)
 
+    if not chunks:
+        raise ValueError("No PDF chunks found. Check data/pdfs folder.")
+
     print("Total chunks:", len(chunks))
 
-    print("Connecting to ChromaDB...")
-
-    client = chromadb.PersistentClient(path=DB_PATH)
+    client = chromadb.PersistentClient(path=str(DB_PATH))
 
     collection = client.get_or_create_collection(
         name="fintech_knowledge",
@@ -36,13 +42,15 @@ def create_vector_database():
     batch_size = 100
 
     for start in range(0, len(chunks), batch_size):
+
         batch = chunks[start:start + batch_size]
 
         texts = [chunk["text"] for chunk in batch]
 
         embeddings = model.encode(
             texts,
-            convert_to_numpy=True
+            convert_to_numpy=True,
+            normalize_embeddings=True
         ).tolist()
 
         ids = [
@@ -73,4 +81,3 @@ def create_vector_database():
 
 if __name__ == "__main__":
     create_vector_database()
-    

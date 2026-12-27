@@ -1,5 +1,6 @@
 
 import re
+from pathlib import Path
 import chromadb
 from sentence_transformers import SentenceTransformer
 
@@ -7,7 +8,10 @@ from sentence_transformers import SentenceTransformer
 embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 
 # Connect to ChromaDB
-client = chromadb.PersistentClient(path="./vector_db")
+BASE_DIR = Path(__file__).resolve().parents[3]
+DB_PATH = BASE_DIR / "vector_db"
+
+client = chromadb.PersistentClient(path=str(DB_PATH))
 collection = client.get_collection(name="fintech_knowledge")
 
 

@@ -1,6 +1,6 @@
 {
     "project": "FinTech RAG Assistant",
-    "evaluation_date": "2026-12-27T17:25:35.091325",
+    "evaluation_date": "2026-12-27T17:53:59.096547",
     "total_tests": 4,
     "passed": 4,
     "failed": 0,
@@ -9,7 +9,7 @@
         {
             "test_case": 1,
             "question": "What are the benefits of fixed deposits?",
-            "answer": "Based on the FinBase knowledge base, the benefits and terms associated with Fixed Deposits include:\n\n* **Senior Citizen Rate Advantage:** Senior citizen depositors aged 60 years and above receive an additional interest rate of **0.50% p.a.** across all deposit tenures.\n* **Premature Withdrawal Permitted:** Customers can break or liquidate their Fixed Deposit at any time through the FinBase App. \n* **Premature Penalty:** If withdrawn early, a penalty of **1.00%** is deducted from the contracted interest rate applicable for the period the FD actually remained open.\n* **7-Day Minimum Holding Rule:** If an FD is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations.",
+            "answer": "Based on the provided information, the benefits and terms related to Fixed Deposits include:\n\n* **Senior Citizen Rate Advantage:** Senior citizen depositors aged 60 years and above receive an additional interest rate of **0.50% p.a.** across all deposit tenures.\n* **Premature Withdrawal Permitted:** Customers have the flexibility to break or liquidate their Fixed Deposit at any time using the FinBase App. \n  * *Note on Premature Liquidation:* A penalty of **1.00%** is deducted from the contracted interest rate for the period the FD actually remained open. However, if the FD is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations.",
             "matched_keywords": [
                 "senior citizen",
                 "0.50%",
@@ -23,7 +23,7 @@
         {
             "test_case": 2,
             "question": "What is the minimum amount required to open a fixed deposit?",
-            "answer": "Based on the provided documents, the minimum deposit amount to open a fixed deposit is I1,000.",
+            "answer": "Based on the provided documents, FinBase offers digital Fixed Deposits starting with a minimum deposit of I1,000 per booking.",
             "matched_keywords": [
                 "1,000"
             ],
