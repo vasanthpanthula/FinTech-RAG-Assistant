@@ -11,23 +11,28 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Allow local development and deployed Vercel frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://fin-tech-rag-assistant.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+
 class ChatRequest(BaseModel):
     question: str
+
 
 class ChatResponse(BaseModel):
     answer: str
     sources: list
+
 
 @app.get("/")
 def home():
@@ -36,9 +41,11 @@ def home():
         "status": "Running"
     }
 
+
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
@@ -58,6 +65,7 @@ def chat(request: ChatRequest):
 
     except HTTPException:
         raise
+
     except Exception as e:
         raise HTTPException(
             status_code=500,
